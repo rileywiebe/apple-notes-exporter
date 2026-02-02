@@ -25,7 +25,8 @@ module AppleNotesExporter
 
     def self.cleanup_markdown(markdown)
       markdown
-        .gsub(/\n{3,}/, "\n\n") # Remove excessive newlines
+        .gsub(/[\u2028\u2029]/, "\n")      # Normalize Unicode line/paragraph separators
+        .gsub(/\n{3,}/, "\n\n")            # Remove excessive newlines
         .gsub(/[ \t]+$/, '')               # Remove trailing whitespace
         .gsub(/^\s+$/, '')                 # Remove lines with only whitespace
         .strip
