@@ -4,7 +4,7 @@ require 'reverse_markdown'
 
 module AppleNotesExporter
   class MarkdownConverter
-    def self.convert(html_content, title: nil)
+    def self.convert(html_content, title: nil, strip_images: false)
       return '' if html_content.nil? || html_content.empty?
 
       # Configure ReverseMarkdown for Apple Notes HTML
@@ -16,6 +16,9 @@ module AppleNotesExporter
 
       # Clean up the markdown
       markdown = cleanup_markdown(markdown)
+
+      # Remove images if requested
+      markdown = remove_images(markdown) if strip_images
 
       # Add title if provided
       markdown = "# #{title}\n\n#{markdown}" if title && !title.empty?
@@ -29,6 +32,13 @@ module AppleNotesExporter
         .gsub(/\n{3,}/, "\n\n")            # Remove excessive newlines
         .gsub(/[ \t]+$/, '')               # Remove trailing whitespace
         .gsub(/^\s+$/, '')                 # Remove lines with only whitespace
+        .strip
+    end
+
+    def self.remove_images(markdown)
+      markdown
+        .gsub(/!\[[^\]]*\]\([^)]*\)/, '')  # Remove ![alt](url) images
+        .gsub(/\n{3,}/, "\n\n")            # Clean up leftover blank lines
         .strip
     end
 

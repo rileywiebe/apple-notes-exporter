@@ -67,6 +67,7 @@ bundle exec bin/apple-notes-exporter export --combine --combine-filename "all_no
 | `--output` | `-o` | Output directory (default: `./export`) |
 | `--combine` | `-c` | Combine all notes into a single file |
 | `--combine-filename` | | Filename for combined output (default: `combined_notes.md`) |
+| `--no-images` | | Exclude images from exported markdown |
 
 ### Examples
 

@@ -30,6 +30,7 @@ module AppleNotesExporter
     option :output, type: :string, aliases: '-o', default: './export', desc: 'Output directory'
     option :combine, type: :boolean, aliases: '-c', default: false, desc: 'Combine all notes into a single file'
     option :combine_filename, type: :string, default: 'combined_notes.md', desc: 'Filename for combined output'
+    option :no_images, type: :boolean, default: false, desc: 'Exclude images from exported markdown'
     def export
       from_date = parse_date_option(options[:from], 'from')
       to_date = parse_date_option(options[:to], 'to')
@@ -60,9 +61,9 @@ module AppleNotesExporter
       FileUtils.mkdir_p(options[:output])
 
       if options[:combine]
-        export_combined(notes, options[:output], options[:combine_filename])
+        export_combined(notes, options[:output], options[:combine_filename], options[:no_images])
       else
-        export_individual(notes, options[:output])
+        export_individual(notes, options[:output], options[:no_images])
       end
 
       puts 'Export complete!'
@@ -100,25 +101,25 @@ module AppleNotesExporter
       end
     end
 
-    def export_individual(notes, output_dir)
+    def export_individual(notes, output_dir, strip_images)
       notes.each_with_index do |note, index|
         filename = build_filename(note, index)
         filepath = File.join(output_dir, filename)
 
-        markdown = build_note_markdown(note)
+        markdown = build_note_markdown(note, strip_images: strip_images)
 
         File.write(filepath, markdown)
         puts "  Exported: #{filename}"
       end
     end
 
-    def export_combined(notes, output_dir, filename)
+    def export_combined(notes, output_dir, filename, strip_images)
       # Prevent path traversal - strip any directory components
       filename = File.basename(filename)
       filepath = File.join(output_dir, filename)
 
       combined = notes.map do |note|
-        build_note_markdown(note, include_metadata: true)
+        build_note_markdown(note, include_metadata: true, strip_images: strip_images)
       end.join("\n\n---\n\n")
 
       File.write(filepath, combined)
@@ -141,8 +142,8 @@ module AppleNotesExporter
       end
     end
 
-    def build_note_markdown(note, include_metadata: false)
-      markdown = MarkdownConverter.convert(note[:body], title: note[:name])
+    def build_note_markdown(note, include_metadata: false, strip_images: false)
+      markdown = MarkdownConverter.convert(note[:body], title: note[:name], strip_images: strip_images)
 
       if include_metadata && note[:created_at]
         metadata = "\n\n_Created: #{note[:created_at].strftime('%Y-%m-%d %H:%M')}_"

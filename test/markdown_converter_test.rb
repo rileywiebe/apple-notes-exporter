@@ -100,4 +100,42 @@ class MarkdownConverterTest < Minitest::Test
     result = AppleNotesExporter::MarkdownConverter.sanitize_filename('  My "Special" File: Part 1/2  ')
     assert_equal 'My_Special_File_Part_1_2', result
   end
+
+  def test_remove_images_strips_markdown_images
+    markdown = "Some text\n\n![alt text](http://example.com/image.png)\n\nMore text"
+    result = AppleNotesExporter::MarkdownConverter.remove_images(markdown)
+
+    assert_equal "Some text\n\nMore text", result
+  end
+
+  def test_remove_images_strips_multiple_images
+    markdown = "![img1](url1)\n\nText\n\n![img2](url2)"
+    result = AppleNotesExporter::MarkdownConverter.remove_images(markdown)
+
+    assert_equal 'Text', result
+  end
+
+  def test_remove_images_handles_empty_alt_text
+    markdown = 'Before ![](http://example.com/image.png) After'
+    result = AppleNotesExporter::MarkdownConverter.remove_images(markdown)
+
+    assert_equal 'Before  After', result
+  end
+
+  def test_convert_with_strip_images_removes_images
+    html = '<p>Text</p><img src="http://example.com/img.png" alt="test"><p>More</p>'
+    result = AppleNotesExporter::MarkdownConverter.convert(html, strip_images: true)
+
+    refute_includes result, '![test]'
+    assert_includes result, 'Text'
+    assert_includes result, 'More'
+  end
+
+  def test_convert_without_strip_images_keeps_images
+    html = '<p>Text</p><img src="http://example.com/img.png" alt="test"><p>More</p>'
+    result = AppleNotesExporter::MarkdownConverter.convert(html, strip_images: false)
+
+    assert_includes result, 'Text'
+    assert_includes result, 'More'
+  end
 end
