@@ -113,6 +113,8 @@ module AppleNotesExporter
     end
 
     def export_combined(notes, output_dir, filename)
+      # Prevent path traversal - strip any directory components
+      filename = File.basename(filename)
       filepath = File.join(output_dir, filename)
 
       combined = notes.map do |note|
