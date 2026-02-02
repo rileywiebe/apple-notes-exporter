@@ -1,4 +1,4 @@
-# Apple Note Exporter
+# Apple Notes Exporter
 
 A Ruby CLI tool to export Apple Notes to Markdown files.
 
@@ -19,7 +19,7 @@ bundle install
 ### List Folders
 
 ```bash
-bundle exec bin/apple-note-exporter folders
+bundle exec bin/apple-notes-exporter folders
 ```
 
 ### Export Notes
@@ -27,34 +27,34 @@ bundle exec bin/apple-note-exporter folders
 Export all notes:
 
 ```bash
-bundle exec bin/apple-note-exporter export
+bundle exec bin/apple-notes-exporter export
 ```
 
 Export from a specific folder:
 
 ```bash
-bundle exec bin/apple-note-exporter export --folder "Work"
+bundle exec bin/apple-notes-exporter export --folder "Work"
 ```
 
 Export with date filters:
 
 ```bash
-bundle exec bin/apple-note-exporter export --from 2024-01-01
-bundle exec bin/apple-note-exporter export --to 2024-12-31
-bundle exec bin/apple-note-exporter export --from 2024-01-01 --to 2024-06-30
+bundle exec bin/apple-notes-exporter export --from 2024-01-01
+bundle exec bin/apple-notes-exporter export --to 2024-12-31
+bundle exec bin/apple-notes-exporter export --from 2024-01-01 --to 2024-06-30
 ```
 
 Export to a custom directory:
 
 ```bash
-bundle exec bin/apple-note-exporter export --output ./my-notes
+bundle exec bin/apple-notes-exporter export --output ./my-notes
 ```
 
 Combine all notes into a single file (ordered oldest to newest):
 
 ```bash
-bundle exec bin/apple-note-exporter export --combine
-bundle exec bin/apple-note-exporter export --combine --combine-filename "all_notes.md"
+bundle exec bin/apple-notes-exporter export --combine
+bundle exec bin/apple-notes-exporter export --combine --combine-filename "all_notes.md"
 ```
 
 ### Options
@@ -73,7 +73,7 @@ bundle exec bin/apple-note-exporter export --combine --combine-filename "all_not
 Export work notes from Q1 2024:
 
 ```bash
-bundle exec bin/apple-note-exporter export \
+bundle exec bin/apple-notes-exporter export \
   --folder "Work" \
   --from 2024-01-01 \
   --to 2024-03-31 \
@@ -83,7 +83,7 @@ bundle exec bin/apple-note-exporter export \
 Create a combined archive of all personal notes:
 
 ```bash
-bundle exec bin/apple-note-exporter export \
+bundle exec bin/apple-notes-exporter export \
   --folder "Personal" \
   --combine \
   --combine-filename "personal_archive.md"

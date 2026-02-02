@@ -2,7 +2,7 @@
 
 require 'English'
 
-module AppleNoteExporter
+module AppleNotesExporter
   class NotesBridge
     def self.list_folders
       script = <<~APPLESCRIPT

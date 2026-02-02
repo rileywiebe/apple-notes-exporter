@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/apple_notes_exporter/cli'
+
+AppleNotesExporter::CLI.start(ARGV)

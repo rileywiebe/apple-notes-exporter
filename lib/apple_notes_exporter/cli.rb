@@ -3,9 +3,9 @@
 require 'thor'
 require 'fileutils'
 require 'time'
-require_relative '../apple_note_exporter'
+require_relative '../apple_notes_exporter'
 
-module AppleNoteExporter
+module AppleNotesExporter
   class CLI < Thor
     desc 'folders', 'List all Notes folders'
     def folders
@@ -70,7 +70,7 @@ module AppleNoteExporter
 
     desc 'version', 'Show version'
     def version
-      puts "apple-note-exporter v#{VERSION}"
+      puts "apple-notes-exporter v#{VERSION}"
     end
 
     default_task :help

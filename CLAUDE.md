@@ -1,13 +1,13 @@
-# Apple Note Exporter
+# Apple Notes Exporter
 
 Ruby CLI tool for exporting Apple Notes to Markdown.
 
 ## Architecture
 
-- `bin/apple-note-exporter` - CLI entrypoint
-- `lib/apple_note_exporter/cli.rb` - Thor CLI commands (folders, export)
-- `lib/apple_note_exporter/notes_bridge.rb` - AppleScript integration
-- `lib/apple_note_exporter/markdown_converter.rb` - HTML to Markdown conversion
+- `bin/apple-notes-exporter` - CLI entrypoint
+- `lib/apple_notes_exporter/cli.rb` - Thor CLI commands (folders, export)
+- `lib/apple_notes_exporter/notes_bridge.rb` - AppleScript integration
+- `lib/apple_notes_exporter/markdown_converter.rb` - HTML to Markdown conversion
 
 ## Key Implementation Details
 
@@ -26,9 +26,9 @@ Folders are matched by exact name. The AppleScript output is a flat comma-separa
 ## Commands
 
 ```bash
-bundle exec bin/apple-note-exporter folders   # List folders
-bundle exec bin/apple-note-exporter export    # Export notes
-bundle exec bin/apple-note-exporter help      # Show help
+bundle exec bin/apple-notes-exporter folders   # List folders
+bundle exec bin/apple-notes-exporter export    # Export notes
+bundle exec bin/apple-notes-exporter help      # Show help
 ```
 
 ## Dependencies

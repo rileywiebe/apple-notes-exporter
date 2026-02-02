@@ -2,7 +2,7 @@
 
 require 'reverse_markdown'
 
-module AppleNoteExporter
+module AppleNotesExporter
   class MarkdownConverter
     def self.convert(html_content, title: nil)
       return '' if html_content.nil? || html_content.empty?
