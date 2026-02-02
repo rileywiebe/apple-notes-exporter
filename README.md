@@ -104,3 +104,21 @@ Combined output includes:
 ## Permissions
 
 On first run, macOS will prompt you to grant terminal access to Notes. Allow this to enable the export functionality.
+
+## Development
+
+### Running Tests
+
+```bash
+bundle exec rake test
+```
+
+### Linting
+
+```bash
+bundle exec rubocop
+```
+
+## License
+
+MIT
